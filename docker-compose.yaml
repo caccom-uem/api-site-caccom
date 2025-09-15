@@ -1,0 +1,16 @@
+services:
+  strapi:
+    image: postgres:alpine
+    ports:
+      - "5432:5432"
+    container_name: strapi-database
+    restart: always
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: strapi-user
+      POSTGRES_PASSWORD: strapi
+      POSTGRES_DB: strapi
+
+volumes:
+  pgdata:
